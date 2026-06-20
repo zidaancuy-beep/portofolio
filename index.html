@@ -3,47 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Portofolio Zaidaan</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <div class="rocket-animation">🚀</div>
+
     <nav>
-        <strong> Zaidaan Rizqullah H.</strong> 
-        <div style="float:right;">
-            <a href="#tentang">Tentang</a>
-            <a href="#kontak">Kontak</a>
-        </div>">
+        <strong onclick="showPage('home')" style="cursor: pointer;">Zaidaan Rizqullah H.</strong>
+        <div style="float: right;">
+            <a href="#" onclick="showPage('home')">Home</a> | 
+            <a href="#" onclick="showPage('tentang')">Tentang</a> | 
+            <a href="#" onclick="showPage('karya')">Karya</a> | 
+            <a href="#" onclick="showPage('kontak')">Kontak</a>
+        </div>
     </nav>
     <hr>
-    <section id="home">
-        <h1>Selamat Datang di Website Saya</h1>
-        <p>Ini adalah halaman utama dari website saya. Di sini Anda dapat menemukan berbagai informasi tentang saya dan karya-karya saya.</p>
-    </section>
-<hr>
-    <section id="tentang">
-        <h2>Tentang Saya</h2>
-        <p>Saya adalah seorang tech enthusiast yang berbasis di Surabaya dengan ketertarikan mendalam pada dunia pengembangan dan industri kreatif. Selain mengasah logika lewat baris kode, saya juga aktif dalam berbagai komunitas teknologi.</p>
-        <h3>Keahlian & pengalaman</h3>
-        <ul>
-            <li> HTML & CSS3 (Dasar pengembangan web)</li>
-            <li>Logika Pemrogaman Pemula</li>
-            <li>Creative Writing & Storytelling</li>
+
+    <div id="home" class="page active">
+        <section style="text-align: center; padding: 20px 0;">
+            <div class="fire-frame">
+                <img src="foto.jpeg" alt="Foto Zaidaan">
+            </div>
+            
+            <h1>Selamat Datang di Website Saya</h1>
+            <p class="subtitle">Tech Enthusiast | Writer & Creator</p>
+            <p>Ini adalah halaman utama dari website saya. Di sini Anda dapat menemukan berbagai informasi tentang saya dan karya-karya saya.</p>
+        </section>
+    </div>
+
+    <div id="tentang" class="page">
+        <section>
+            <h2>Tentang Saya</h2>
+            <p>Saya adalah seorang tech enthusiast yang berbasis di Surabaya dengan ketertarikan mendalam pada dunia pengembangan perangkat lunak dan industri kreatif. Selain mengasah logika lewat baris kode, saya juga aktif mengeksplorasi penulisan naratif dan penyusunan cerita.</p>
+            
+            <h3>Keahlian & Pengalaman</h3>
+            <ul>
+                <li>HTML & CSS3 (Dasar Pengembangan Web)</li>
+                <li>Logika Pemrograman Pemula</li>
+                <li>Creative Writing & Storytelling</li>
             </ul>
-    </section>
-    <section id="karya">
-        <h2>Karya-Karya Saya</h2>
-        <h4>1. Web Portofolio Personal</h4>
-        <p>Membangun dan merancang website personal berbasis HTML dan CSS3 Secara mandiri untuk menampilkan profil serta kapabilitas teknis.</p>
-        <h4>2. Sistem Hitung IPK Otomatis (Python/C++)</h4>
-        <p> Mmebuat program berbasis CLI (Command Line Interface) yang dapat menerima input nilai huruf dan bobot SKS</p>
-</section>
-    <hr>
-    <section id="kontak">
-        <h2>Kontak</h2>
-        <p>Anda dapat menghubungi saya melalui email berikut:</p>
-        <ul>
-            <li>Email:<a href="mailto:zidaancuy@gmail.com">zidaancuy@gmail.com</a></li>
-            <li>GitHub: <a href="https://github.com/zidaancuy-beep" target="_blank">github.com/zidaancuy-beep</a></li>
-        </ul>
-    </section> 
+        </section>
+    </div>
+
+    <div id="karya" class="page">
+        <section>
+            <h2>Karya-Karya Saya</h2>
+            
+            <h4>1. Web Portofolio Personal</h4>
+            <p>Membangun dan merancang website personal berbasis HTML dan CSS secara mandiri untuk menampilkan profil serta kapabilitas teknis.</p>
+
+            <h4>2. Sistem Hitung IPK Otomatis (Python/C++)</h4>
+            <p>Membuat program berbasis CLI (Command Line Interface) yang dapat menerima input nilai huruf dan bobot SKS mahasiswa, lalu menghitung total IPK secara akurat sesuai standar akademis.</p>
+        </section>
+    </div>
+
+    <div id="kontak" class="page">
+        <section>
+            <h2>Kontak</h2>
+            <p>Anda dapat menghubungi saya melalui media berikut:</p>
+            <ul class="contact-list">
+                <li>Email: <a href="mailto:zidaancuy@gmail.com">zidaancuy@gmail.com</a></li>
+                
+                <li>Instagram: <a href="https://instagram.com/zidaanherlambang" target="_blank" style="color: #e1306c;">@zidaanherlambang</a></li>
+                
+                <li>WhatsApp: <a href="https://wa.me/6285755882918" target="_blank" style="color: #25d366;">085755882918</a></li>
+                
+                <li>GitHub: <a href="https://github.com/zidaancuy-beep" target="_blank">github.com/zidaancuy-beep</a></li>
+            </ul>
+        </section>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            var pages = document.querySelectorAll('.page');
+            pages.forEach(function(page) {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+    </script>
+
 </body>
 </html>

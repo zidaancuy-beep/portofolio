@@ -1,13 +1,14 @@
 /* 1. ATURAN DASAR & FONT */
 body {
-    background-color: #121212; /* Warna latar belakang hitam modern */
-    color: #e0e0e0;            /* Warna teks abu-abu terang agar nyaman dibaca */
+    background-color: #121212;
+    color: #e0e0e0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
     margin: 0;
     padding: 0 20px;
-    max-width: 800px;         /* Membuat lebar konten pas di tengah, gak melebar merusak mata */
+    max-width: 800px;
     margin: 0 auto;
+    overflow-x: hidden;
 }
 
 /* 2. MENU ATAS (NAVIGASI) */
@@ -17,36 +18,117 @@ nav {
 }
 
 nav a {
-    color: #00adb5;            /* Warna teal/biru cyan estetik untuk link */
-    text-decoration: none;     /* Menghilangkan garis bawah bawaan link */
+    color: #00adb5;
+    text-decoration: none;
     margin: 0 10px;
     transition: 0.3s;
 }
 
 nav a:hover {
-    color: #00f2fe;            /* Efek menyala saat kursor diarahkan ke link */
+    color: #00f2fe;
 }
 
-/* 3. PEMBATAS HALAMAN */
+/* 3. SISTEM PISAH HALAMAN (PAGE CONTROL) */
+.page {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 4. ANIMASI BINGKAI API PADA FOTO */
+.fire-frame {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 15px auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: #121212;
+    box-shadow: 
+        0 0 10px #ff3300,
+        0 0 20px #ff6600,
+        0 0 30px #ffcc00;
+    animation: fireGlow 1.5s infinite alternate ease-in-out;
+}
+
+.fire-frame img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #121212;
+    z-index: 2;
+}
+
+@keyframes fireGlow {
+    0% {
+        box-shadow: 0 0 15px #ff3300, 0 0 25px #ff6600, 0 0 35px #ffcc00;
+    }
+    100% {
+        box-shadow: 0 0 25px #ff0000, 0 0 45px #ff5500, 0 0 65px #ffaa00;
+    }
+}
+
+/* 5. ANIMASI ROKET MELUNCUR */
+.rocket-animation {
+    position: fixed;
+    bottom: -100px;
+    left: 10%;
+    font-size: 3.5rem;
+    z-index: 9999;
+    pointer-events: none;
+    animation: launch 2.5s ease-in-out forwards;
+}
+
+@keyframes launch {
+    0% {
+        bottom: -100px;
+        transform: translateX(0) rotate(0deg);
+    }
+    40% {
+        bottom: 20%;
+        transform: translateX(50px) rotate(15deg);
+    }
+    100% {
+        bottom: 120%;
+        transform: translateX(200px) rotate(25deg);
+    }
+}
+
+/* 6. DETAIL LAINNYA */
 hr {
     border: 0;
     height: 1px;
-    background: #333;          /* Garis pembatas tipis yang elegan */
-    margin: 30px 0;
+    background: #333;
+    margin: 20px 0;
 }
 
-/* 4. JUDUL BESAR & SUB-JUDUL */
 h1 {
     color: #ffffff;
     font-size: 2.5rem;
     margin-bottom: 5px;
 }
 
-h2, h3, h4 {
-    color: #00adb5;            /* Memberi aksen warna pada setiap judul bagian */
+.subtitle {
+    color: #00adb5;
+    font-weight: bold;
+    font-size: 1.2rem;
 }
 
-/* 5. BAGIAN KONTAK & LIST */
+h2, h3, h4 {
+    color: #00adb5;
+}
+
 ul {
     padding-left: 20px;
 }
@@ -56,10 +138,9 @@ li {
 }
 
 li a {
-    color: #ff2e63;            /* Warna pink/merah neon kontras untuk link email & github */
     text-decoration: none;
 }
 
 li a:hover {
-    text-decoration: underline; /* Garis bawah baru muncul pas di-hover */
+    text-decoration: underline;
 }
