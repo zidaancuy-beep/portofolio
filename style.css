@@ -1,0 +1,65 @@
+/* 1. ATURAN DASAR & FONT */
+body {
+    background-color: #121212; /* Warna latar belakang hitam modern */
+    color: #e0e0e0;            /* Warna teks abu-abu terang agar nyaman dibaca */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0 20px;
+    max-width: 800px;         /* Membuat lebar konten pas di tengah, gak melebar merusak mata */
+    margin: 0 auto;
+}
+
+/* 2. MENU ATAS (NAVIGASI) */
+nav {
+    padding: 20px 0;
+    font-size: 1.1rem;
+}
+
+nav a {
+    color: #00adb5;            /* Warna teal/biru cyan estetik untuk link */
+    text-decoration: none;     /* Menghilangkan garis bawah bawaan link */
+    margin: 0 10px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00f2fe;            /* Efek menyala saat kursor diarahkan ke link */
+}
+
+/* 3. PEMBATAS HALAMAN */
+hr {
+    border: 0;
+    height: 1px;
+    background: #333;          /* Garis pembatas tipis yang elegan */
+    margin: 30px 0;
+}
+
+/* 4. JUDUL BESAR & SUB-JUDUL */
+h1 {
+    color: #ffffff;
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+h2, h3, h4 {
+    color: #00adb5;            /* Memberi aksen warna pada setiap judul bagian */
+}
+
+/* 5. BAGIAN KONTAK & LIST */
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+li a {
+    color: #ff2e63;            /* Warna pink/merah neon kontras untuk link email & github */
+    text-decoration: none;
+}
+
+li a:hover {
+    text-decoration: underline; /* Garis bawah baru muncul pas di-hover */
+}
